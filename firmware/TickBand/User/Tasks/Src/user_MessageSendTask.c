@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* Private includes -----------------------------------------------------------*/
 //includes
 #include "string.h"
@@ -18,7 +19,7 @@
 #include "ui_DateTimeSetPage.h"
 
 #include "HWDataAccess.h"
-#include "version.h"
+#include "../../../../tickband.h"
 
 /* Private typedef -----------------------------------------------------------*/
 
@@ -98,7 +99,7 @@ void MessageSendTask(void *argument)
 			}
 			else if(!strcmp(HardInt_receive_str,"OV+VERSION"))
 			{
-				printf("VERSION=V%d.%d.%d\r\n", VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH);
+				printf("VERSION=V" TB_VERSION "\r\n");
 			}
 			else if(!strcmp(HardInt_receive_str,"OV+SEND"))
 			{

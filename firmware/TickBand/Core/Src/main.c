@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -72,7 +73,7 @@ int main(void)
 {
   /* USER CODE BEGIN 1 */
 	//this must set same as keil setting
-	SCB->VTOR = 0x0000C000U;
+	SCB->VTOR = FLASH_BASE + 0x0000C000U;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/

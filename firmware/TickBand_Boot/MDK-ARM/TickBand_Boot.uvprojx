@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="project_projx.xsd">
 
+  <!-- TickBand, 2026-12-30. Adapted from OV-Watch. -->
   <SchemaVersion>2.1</SchemaVersion>
 
   <Header>### uVision Project, (C) Keil Software</Header>
 
   <Targets>
     <Target>
-      <TargetName>IAP_F411</TargetName>
+      <TargetName>TickBand_Boot</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
       <pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARMCC</pCCUsed>
@@ -48,8 +49,8 @@
             <NotGenerated>0</NotGenerated>
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
-          <OutputDirectory>IAP_F411\</OutputDirectory>
-          <OutputName>IAP_F411</OutputName>
+          <OutputDirectory>output\</OutputDirectory>
+          <OutputName>TickBand_Boot</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
@@ -986,7 +987,7 @@
       <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="4.3.0" condition="CMSIS Core">
         <package name="CMSIS" schemaVersion="1.3" url="http://www.keil.com/pack/" vendor="ARM" version="4.5.0"/>
         <targetInfos>
-          <targetInfo name="IAP_F411"/>
+          <targetInfo name="TickBand_Boot"/>
         </targetInfos>
       </component>
     </components>
@@ -996,7 +997,7 @@
   <LayerInfo>
     <Layers>
       <Layer>
-        <LayName>IAP_F411</LayName>
+        <LayName>TickBand_Boot</LayName>
         <LayPrjMark>1</LayPrjMark>
       </Layer>
     </Layers>

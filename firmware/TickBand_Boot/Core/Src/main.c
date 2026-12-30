@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -27,6 +28,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "menu.h"
+#include "../../../tickband.h"
 #include "delay.h"
 #include "lcd.h"
 #include "lcd_init.h"
@@ -138,8 +140,8 @@ int main(void)
     if(HAL_GPIO_ReadPin(KEY1_PORT, KEY1_PIN) == 0)
     {
       
-      LCD_ShowString(72, LCD_H/2, (uint8_t*)"Bootload", WHITE, BLACK, 24, 0);//12*6,16*8,24*12,32*16
-      LCD_ShowString(32, LCD_H/2+48, (uint8_t*)"OV-Watch V2.4.1", WHITE, BLACK, 24, 0);
+      LCD_ShowString(72, LCD_H/2, (uint8_t*)"IAP Mode", WHITE, BLACK, 24, 0);//12*6,16*8,24*12,32*16
+      LCD_ShowString(TB_BANNER_X, LCD_H/2+48, (const uint8_t*)TB_BANNER, WHITE, BLACK, 24, 0);
 
 			boot_in_menu_flag = 1;
 			
