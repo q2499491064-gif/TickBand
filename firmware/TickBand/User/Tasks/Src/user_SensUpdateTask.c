@@ -108,6 +108,20 @@ void HRDataUpdateTask(void *argument)
 }
 
 
+/* Use the same validation on a home refresh and on the environment page.
+   A failed read leaves humidity at zero and must not publish a new sample. */
+static void refresh_environment(void)
+{
+    float humi = 0.0f, temp = 0.0f;
+    if (HWInterface.AHT21.ConnectionError) return;
+    HWInterface.AHT21.GetHumiTemp(&humi, &temp);
+    if (temp > -10 && temp < 50 && humi > 0 && humi < 100) {
+        HWInterface.AHT21.temperature = (int8_t)temp;
+        HWInterface.AHT21.humidity = (uint8_t)humi;
+        HWInterface.AHT21.sample_valid = 1;
+    }
+}
+
 /**
   * @brief  Sensor data update task
   * @param  argument: Not used
@@ -138,21 +152,7 @@ void SensorDataUpdateTask(void *argument)
 				HWInterface.IMU.Steps = HWInterface.IMU.GetSteps();
 			}
 
-			//temp and humi
-			if(!(HWInterface.AHT21.ConnectionError))
-			{
-				//temp and humi messure
-				float humi,temp;
-				HWInterface.AHT21.GetHumiTemp(&humi,&temp);
-				//check
-				if(temp>-10 && temp<50 && humi>0 && humi<100)
-				{
-					// ui_EnvTempValue = (int8_t)temp;
-					// ui_EnvHumiValue = (int8_t)humi;
-					HWInterface.AHT21.humidity = humi;
-					HWInterface.AHT21.temperature = temp;
-				}
-			}
+			refresh_environment();
 
 			//send data save message queue
 			uint8_t Datastr = 3;
@@ -164,21 +164,7 @@ void SensorDataUpdateTask(void *argument)
 		if(Page_Get_NowPage()->page_obj == &ui_EnvPage)
 		{
 			osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 1);
-			//receive the sensor wakeup message, sensor wakeup
-			if(!HWInterface.AHT21.ConnectionError)
-			{
-				//temp and humi messure
-				float humi,temp;
-				HWInterface.AHT21.GetHumiTemp(&humi,&temp);
-				//check
-				if(temp>-10 && temp<50 && humi>0 && humi<100)
-				{
-					HWInterface.AHT21.temperature = (int8_t)temp;
-					HWInterface.AHT21.humidity = (uint8_t)humi;
-					HWInterface.AHT21.sample_valid = 1;
-				}
-			}
-
+			refresh_environment();
 		}
 		// Compass page
 		else if(Page_Get_NowPage()->page_obj == &ui_CompassPage)

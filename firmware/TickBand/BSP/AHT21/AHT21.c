@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 #include "AHT21.h"
 
 #define AHT_CLK_ENABLE __HAL_RCC_GPIOB_CLK_ENABLE()
@@ -49,7 +50,7 @@ uint8_t AHT_Init(void)
 	
 	delay_ms(40);
 	
-	if(AHT_Read_Status()&&0x08!=0x08)
+	if ((AHT_Read_Status() & 0x08U) == 0U)
 	{
 		IICStart(&AHT_bus);
 		IICSendByte(&AHT_bus,0x70);
@@ -91,7 +92,7 @@ uint8_t AHT_Read(float *humi, float *temp)
 	IICStop(&AHT_bus);	
 	
 	delay_ms(80);
-	while(AHT_Read_Status()&0x80==0x80 && cnt)
+	while (cnt && (AHT_Read_Status() & 0x80U) != 0U)
 	{
 		delay_ms(5);
 		cnt--;
@@ -129,7 +130,7 @@ uint8_t AHT_Read(float *humi, float *temp)
 	RetuData = (RetuData|Byte_5th)<<8;
 	RetuData = (RetuData|Byte_6th);
 	RetuData = RetuData&0xfffff;
-	*temp = ((RetuData * 2000 >> 20)- 500);
+	*temp = (int32_t)((RetuData * 2000U) >> 20) - 500;
 	*temp /= 10;
 	
 	return 0;

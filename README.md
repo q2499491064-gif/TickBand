@@ -11,13 +11,14 @@
 
 ## TickBand 改了什么
 
-TickBand 是 [@q2499491064-gif](https://github.com/q2499491064-gif) 基于 [No-Chicken / OV-Watch 2.4.5](https://github.com/No-Chicken/OV-Watch/tree/9b5806531214b50e4d039498f875b0f1b48808ed) 重新整理的学习与二次开发版本。PCB、外设驱动、LVGL 页面和 IAP 框架沿用上游设计。仓库从[源码导入提交](https://github.com/q2499491064-gif/TickBand/commit/1840511)开始记录本次重建。
+TickBand 是 [@q2499491064-gif](https://github.com/q2499491064-gif) 基于 [No-Chicken / OV-Watch 2.4.5](https://github.com/No-Chicken/OV-Watch/tree/9b5806531214b50e4d039498f875b0f1b48808ed) 重新整理的学习与二次开发版本。PCB、外设驱动、LVGL 页面和 IAP 框架沿用上游设计。仓库从[源码导入提交](https://github.com/q2499491064-gif/TickBand/commit/18405118c033bdbdcd80947c5cbc715b8e8e85f2)开始记录本次重建。
 
 | 改动 | 解决的问题 | 代码 |
 | --- | --- | --- |
 | 串口按帧入队 | DMA 重新接收时，上一帧可能还没被任务读取。现在中断按实际长度复制数据，任务从队列取出独立副本 | [接收任务](firmware/TickBand/User/Tasks/Src/user_MessageSendTask.c) |
 | 校时与诊断 | 按长度解析命令，校验日期、时间和同步开关。可查询丢帧、拒收及串口错误次数 | [解析器](firmware/TickBand/User/Func/Src/tb_protocol.c) · [测试](tests/test_protocol.py) |
 | 可复现构建 | 保留 Keil 项目，新增 GNU Arm 构建。统一 APP 向量表地址，检查镜像容量、栈顶和复位入口 | [构建脚本](tools/build.py) · [链接脚本](firmware/gcc/stm32f411.ld) |
+| 温湿度 | 主页和环境页共用采样校验。修正 AHT21 状态位判断和负温度换算 | [采样任务](firmware/TickBand/User/Tasks/Src/user_SensUpdateTask.c) · [AHT21](firmware/TickBand/BSP/AHT21/AHT21.c) |
 | 显示与状态 | 两个工程共用版本信息。血氧功能未接通，界面显示不支持，串口返回 `N/A`，不再显示固定的 99% | [版本定义](firmware/tickband.h) · [关于页](firmware/TickBand/User/GUI_App/Screens/Src/ui_AboutPage.c) |
 
 ## 快速开始
