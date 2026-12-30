@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Match header filename case. */
 /* Private includes -----------------------------------------------------------*/
 //includes
 #include "user_TasksInit.h"
@@ -13,7 +14,7 @@
 #include "lcd_init.h"
 #include "power.h"
 #include "CST816.h"
-#include "MPU6050.h"
+#include "mpu6050.h"
 #include "key.h"
 #include "WDOG.h"
 

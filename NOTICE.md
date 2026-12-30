@@ -7,3 +7,5 @@ TickBand 由 [@q2499491064-gif](https://github.com/q2499491064-gif) 维护，基
 - ST HAL、CMSIS 的许可证位于各工程 Drivers 下。FreeRTOS 10.3.1 的许可见 [Source/LICENSE](firmware/TickBand/Middlewares/Third_Party/FreeRTOS/Source/LICENSE)。
 - LVGL 8.2.0 的 [MIT 许可](firmware/TickBand/Middlewares/LVGL/GUI/lvgl/LICENCE.txt) 取自 [对应版本](https://github.com/lvgl/lvgl/blob/v8.2.0/LICENCE.txt)。
 - InvenSense eMPL 的文件头引用单独许可，部分移植代码标注仅限学习。上游生成的中文字模与图标也涉及独立素材。仓库只记录这些文件的路径和校验值，未将它们重新授权或收录到 Git。使用前请核实相应授权，尤其是分发固件或商用时。
+
+- GNU 构建使用 ST [cmsis-device-f4 v2.6.9 的启动文件](https://github.com/STMicroelectronics/cmsis-device-f4/blob/v2.6.9/Source/Templates/gcc/startup_stm32f411xe.s) 和 [FreeRTOS-Kernel V10.3.1 的 Cortex-M4F 移植](https://github.com/FreeRTOS/FreeRTOS-Kernel/tree/V10.3.1-kernel-only/portable/GCC/ARM_CM4F)。许可见 [ST LICENSE](firmware/gcc/LICENSE.md) 和移植文件头。

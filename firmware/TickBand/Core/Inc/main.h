@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -50,6 +51,7 @@ extern "C" {
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/
+void SystemClock_Config(void);
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */

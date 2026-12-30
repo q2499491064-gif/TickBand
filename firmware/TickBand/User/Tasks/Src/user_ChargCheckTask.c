@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* Private includes -----------------------------------------------------------*/
 //includes
 #include "user_TasksInit.h"
@@ -30,7 +31,7 @@ void ChargPageEnterTask(void *argument)
 		if((hardint_flags & HARDINT_EVENT_CHARG) != 0U)
 		{
 			uint8_t IdleBreakstr = 0;
-			osMessageQueuePut(IdleBreak_MessageQueue,&IdleBreakstr,NULL,1);
+			osMessageQueuePut(IdleBreak_MessageQueue,&IdleBreakstr,0,1);
 			if((ChargeCheck()) && (Page_Get_NowPage()->page_obj != &ui_ChargPage))
 			{
 				Page_Load(&Page_Charg);

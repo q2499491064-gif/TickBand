@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 #include "stdio.h"
 #include "stdlib.h"
 #include "string.h"
@@ -27,7 +28,7 @@ static void Stack_Clear(Stack_T* stack);
 typedef struct {
     uint16_t score;
     uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE];
-    char    * btnm_map[MATRIX_SIZE * MATRIX_SIZE + MATRIX_SIZE];
+    const char * btnm_map[MATRIX_SIZE * MATRIX_SIZE + MATRIX_SIZE];
     uint8_t     game_over;
 } ui_Game2048_t;
 
@@ -51,7 +52,7 @@ static char *Str2048Nums[]={"2","4","8","16","32","64","128","256","512","1024",
 
 static void Game_2048_init(void);
 static void init_matrix_num(uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE]);
-static void update_btnm_map(char * btnm_map[], uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE]);
+static void update_btnm_map(const char * btnm_map[], uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE]);
 static void addRandom(uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE]);
 static uint8_t move_up(uint16_t * score, uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE]);
 static uint8_t move_down(uint16_t * score, uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE]);
@@ -208,7 +209,7 @@ static void Game_2048_init(void)
     Game_2048.score = 0;
     Game_2048.game_over = 0;
 
-    memset(Game_2048.btnm_map,0,MATRIX_SIZE * MATRIX_SIZE + MATRIX_SIZE);
+    memset(Game_2048.btnm_map, 0, sizeof(Game_2048.btnm_map));
 
     Game_2048.btnm_map[4]="\n";
     Game_2048.btnm_map[9]="\n";
@@ -236,7 +237,7 @@ static void init_matrix_num(uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE])
     addRandom(matrix);
 }
 
-static void update_btnm_map(char * btnm_map[], uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE])
+static void update_btnm_map(const char * btnm_map[], uint16_t matrix[MATRIX_SIZE][MATRIX_SIZE])
 {
     uint8_t x, y, index;
     index = 0;
@@ -555,7 +556,7 @@ static uint8_t Stack_Pop(Stack_T* stack)
   if(stack->Top_Point == 0)
     {return -1;}
 
-    stack->Data[stack->Top_Point--] = NULL;
+    stack->Data[stack->Top_Point--] = 0;
     return 0;
 }
 

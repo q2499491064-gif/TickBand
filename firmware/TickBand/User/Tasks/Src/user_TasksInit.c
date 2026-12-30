@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* Private includes -----------------------------------------------------------*/
 //includes
 #include "user_TasksInit.h"
@@ -49,7 +50,7 @@ const osThreadAttr_t LvHandlerTask_attributes = {
 osThreadId_t WDOGFeedTaskHandle;
 const osThreadAttr_t WDOGFeedTask_attributes = {
   .name = "WDOGFeedTask",
-  .stack_size = 128 * 1,
+  .stack_size = 128 * 3,
   .priority = (osPriority_t) osPriorityHigh2,
 };
 
@@ -57,7 +58,7 @@ const osThreadAttr_t WDOGFeedTask_attributes = {
 osThreadId_t IdleEnterTaskHandle;
 const osThreadAttr_t IdleEnterTask_attributes = {
   .name = "IdleEnterTask",
-  .stack_size = 128 * 1,
+  .stack_size = 128 * 3,
   .priority = (osPriority_t) osPriorityHigh,
 };
 
@@ -73,7 +74,7 @@ const osThreadAttr_t StopEnterTask_attributes = {
 osThreadId_t KeyTaskHandle;
 const osThreadAttr_t KeyTask_attributes = {
   .name = "KeyTask",
-  .stack_size = 128 * 1,
+  .stack_size = 128 * 3,
   .priority = (osPriority_t) osPriorityNormal,
 };
 
@@ -113,7 +114,7 @@ const osThreadAttr_t ChargPageEnterTask_attributes = {
 osThreadId_t MessageSendTaskHandle;
 const osThreadAttr_t MessageSendTask_attributes = {
   .name = "MessageSendTask",
-  .stack_size = 128 * 5,
+  .stack_size = 128 * 12,
   .priority = (osPriority_t) osPriorityLow1,
 };
 
@@ -189,7 +190,7 @@ void User_Tasks_Init(void)
 
 
 	/* add  others ... */
-	uint8_t HomeUpdataStr;
+	uint8_t HomeUpdataStr = 0;
 	osMessageQueuePut(HomeUpdata_MessageQueue, &HomeUpdataStr, 0, 1);
 
 }

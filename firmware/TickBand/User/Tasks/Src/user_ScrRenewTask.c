@@ -1,8 +1,11 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* Private includes -----------------------------------------------------------*/
 //includes
 #include "user_TasksInit.h"
 #include "user_ScrRenewTask.h"
 #include "main.h"
+#include "LSM303.h"
+#include "em70x8.h"
 #include "lvgl.h"
 #include "ui_HomePage.h"
 #include "ui_MenuPage.h"

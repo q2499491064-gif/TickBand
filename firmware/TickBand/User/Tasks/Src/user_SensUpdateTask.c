@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Match header filename case. */
 /* Private includes -----------------------------------------------------------*/
 //includes
 #include "user_TasksInit.h"
@@ -8,7 +9,7 @@
 #include "ui_SetPage.h"
 #include "ui_HRPage.h"
 #include "ui_SPO2Page.h"
-#include "ui_ENVPage.h"
+#include "ui_EnvPage.h"
 #include "ui_CompassPage.h"
 #include "main.h"
 

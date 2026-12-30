@@ -91,7 +91,7 @@ void MessageSendTask(void *argument)
 		if((hardint_flags & HARDINT_EVENT_UART) != 0U)
 		{
 			uint8_t IdleBreakstr = 0;
-			osMessageQueuePut(IdleBreak_MessageQueue,&IdleBreakstr,NULL,1);
+			osMessageQueuePut(IdleBreak_MessageQueue,&IdleBreakstr,0,1);
 			printf("RecStr:%s\r\n",HardInt_receive_str);
 			if(!strcmp(HardInt_receive_str,"OV"))
 			{
