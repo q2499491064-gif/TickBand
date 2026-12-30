@@ -1,0 +1,29 @@
+# Private local dependencies fetched with tools/prepare.py
+/firmware/TickBand/BSP/MPU6050/eMPL/
+/firmware/TickBand/User/GUI_App/Fonts/
+# Generated files and editor state
+/build/
+*.uvguix.*
+*.uvoptx
+*.axf
+*.lst
+*.map
+*.bin
+*.hex
+*.elf
+*.o
+*.d
+*.log
+*.bak
+*.pyc
+__pycache__/
+.vscode/
+.idea/
+.mxproject
+**/MDK-ARM/output/
+**/MDK-ARM/DebugConfig/
+**/MDK-ARM/RTE/
+**/MDK-ARM/Listings/
+Thumbs.db
+.DS_Store
+.env
