@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 #ifndef _UI_SPO2PAGE_H
 #define _UI_SPO2PAGE_H
 
@@ -6,10 +7,6 @@ extern "C" {
 #endif
 
 extern lv_obj_t * ui_SPO2Page;
-extern lv_obj_t * ui_SPO2NumLabel;
-extern lv_obj_t * ui_SPO2UnitLabel;
-extern lv_obj_t * ui_SPO2NoticeLabel;
-extern lv_obj_t * ui_SPO2Icon;
 
 extern Page_t Page_SPO2;
 

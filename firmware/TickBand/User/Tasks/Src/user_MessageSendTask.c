@@ -78,11 +78,21 @@ static void send_snapshot(void)
     HAL_RTC_GetDate(&hrtc, &date, RTC_FORMAT_BIN);
     printf("data:%2d-%02d\r\n", date.Month, date.Date);
     printf("time:%02d:%02d:%02d\r\n", time.Hours, time.Minutes, time.Seconds);
-    printf("humidity:%d%%\r\n", (int)HWInterface.AHT21.humidity);
-    printf("temperature:%d\r\n", (int)HWInterface.AHT21.temperature);
-    printf("Heart Rate:%d bpm\r\n", HWInterface.HR_meter.HrRate);
-    printf("SPO2:%d%%\r\n", HWInterface.HR_meter.SPO2);
-    printf("Step today:%d\r\n", HWInterface.IMU.Steps);
+    if (!HWInterface.AHT21.ConnectionError && HWInterface.AHT21.sample_valid) {
+        printf("humidity:%d%%\r\n", (int)HWInterface.AHT21.humidity);
+        printf("temperature:%d\r\n", (int)HWInterface.AHT21.temperature);
+    } else {
+        printf("humidity:N/A\r\ntemperature:N/A\r\n");
+    }
+    if (!HWInterface.HR_meter.ConnectionError && HWInterface.HR_meter.HrRate)
+        printf("Heart Rate:%d bpm\r\n", HWInterface.HR_meter.HrRate);
+    else
+        printf("Heart Rate:N/A\r\n");
+    printf("SPO2:N/A\r\n");
+    if (!HWInterface.IMU.ConnectionError)
+        printf("Step today:%d\r\n", HWInterface.IMU.Steps);
+    else
+        printf("Step today:N/A\r\n");
 }
 
 void MessageSendTask(void *argument)

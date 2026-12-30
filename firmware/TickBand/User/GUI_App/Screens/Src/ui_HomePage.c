@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 #include "../../ui.h"
 #include "../../ui_helpers.h"
 #include "../Inc/ui_HomePage.h"
@@ -68,8 +69,8 @@ uint8_t ui_LightSliderValue = 50;
 uint8_t ui_HomePageBLEEN = 0;
 uint8_t ui_HomePageNFCEN = 0;
 
-int8_t ui_HomePageTempValue = 25;
-int8_t ui_HomePageHumiValue = 67;
+int8_t ui_HomePageTempValue = 0;
+int8_t ui_HomePageHumiValue = 0;
 
 
 ///////////////////// Page Manager //////////////////

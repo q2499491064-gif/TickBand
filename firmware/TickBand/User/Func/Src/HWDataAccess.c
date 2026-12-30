@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /**
  *  @addtogroup  Hareware Middle Layer
  *  @brief       Hardware Middle Layer, to access data from BSP and STM32 HAL Library
@@ -519,8 +520,8 @@ HW_InterfaceTypeDef HWInterface = {
     },
 	.AHT21 = {
 		.ConnectionError = 1,
-		.humidity = 67,
-		.temperature = 26,
+		.humidity = 0,
+		.temperature = 0,
 		.Init = HW_AHT21_Init,
 		.GetHumiTemp = HW_AHT21_Get_Humi_Temp
 	},
@@ -538,7 +539,7 @@ HW_InterfaceTypeDef HWInterface = {
 	.HR_meter = {
 		.ConnectionError = 1,
 		.HrRate = 0,
-		.SPO2 = 99,
+		.SPO2 = 0, /* No SpO2 acquisition path on this target. */
 		.Init = HW_HRmeter_Init,
 		.Sleep = HW_HRmeter_Sleep
 	}

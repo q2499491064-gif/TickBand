@@ -8,7 +8,6 @@
 #include "ui_MenuPage.h"
 #include "ui_SetPage.h"
 #include "ui_HRPage.h"
-#include "ui_SPO2Page.h"
 #include "ui_EnvPage.h"
 #include "ui_CompassPage.h"
 #include "main.h"
@@ -162,20 +161,7 @@ void SensorDataUpdateTask(void *argument)
 		}
 
 
-		// SPO2 Page
-		if(Page_Get_NowPage()->page_obj == &ui_SPO2Page)
-		{
-			osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 1);
-			//sensor wake up
-
-			//receive the sensor wakeup message, sensor wakeup
-			if(0)
-			{
-				//SPO2 messure
-			}
-		}
-		// Env Page
-		else if(Page_Get_NowPage()->page_obj == &ui_EnvPage)
+		if(Page_Get_NowPage()->page_obj == &ui_EnvPage)
 		{
 			osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 1);
 			//receive the sensor wakeup message, sensor wakeup
@@ -188,7 +174,8 @@ void SensorDataUpdateTask(void *argument)
 				if(temp>-10 && temp<50 && humi>0 && humi<100)
 				{
 					HWInterface.AHT21.temperature = (int8_t)temp;
-					HWInterface.AHT21.humidity = (int8_t)humi;
+					HWInterface.AHT21.humidity = (uint8_t)humi;
+					HWInterface.AHT21.sample_valid = 1;
 				}
 			}
 
