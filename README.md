@@ -11,7 +11,18 @@ FreeRTOS 负责任务调度，LVGL 通过 SPI DMA 和双缓冲刷新屏幕。蓝
   <img src="docs/images/board.png" width="48%" alt="主板、屏幕排线与调试排针">
 </p>
 
-[系统架构](docs/architecture.md) · [界面预览](#界面预览) · [蓝牙命令](#蓝牙命令) · [编译与上板检查](docs/build.md) · [来源与许可](NOTICE.md)
+[硬件工程](hardware/README.md) · [接口与调试](docs/hardware.md) · [系统架构](docs/architecture.md) · [界面预览](#界面预览) · [蓝牙命令](#蓝牙命令) · [编译与上板检查](docs/build.md) · [来源与许可](NOTICE.md)
+
+## 硬件设计
+
+核心板 H5 和背板 H2 通过 9 个焊点相连。核心板提供 3.3 V 电源，通过 I²C 读取背板上的传感器，通过 USART1 与蓝牙模块通信。
+
+| 板卡 | 主要电路 | 原理图 | 制板文件 |
+| --- | --- | --- | --- |
+| 核心板 | STM32F411、锂电池充电、升降压供电、显示与触控、EEPROM | [Core · 1 页](hardware/drawings/TickBand-Core-2026.pdf) | [Core Gerber](hardware/gerber/Gerber_Core_2024-05-26.zip?raw=true) |
+| 背板 | 运动、气压、磁场、温湿度和心率传感器，充电触点与蓝牙模块 | [Back · 3 页](hardware/drawings/TickBand-Back-2026.pdf) | [Back Gerber](hardware/gerber/Gerber_Back_2024-05-26.zip?raw=true) |
+
+[下载立创 EDA 专业版工程](hardware/eda/OV-Watch_V2.4_LCProject_2024-05-25.epro?raw=true) · [板间引脚对照](docs/hardware.md#板间连接) · [元件位号表](hardware/components.csv) · [引脚网络表](hardware/nets.csv)
 
 ## 界面预览
 
@@ -51,7 +62,6 @@ python tools/build.py
 
 **验证范围**　已通过 6 组[主机协议测试](tests/test_protocol.py)，并在 Windows 和 [GitHub Actions](https://github.com/q2499491064-gif/TickBand/actions/workflows/firmware.yml) 上完成 Bootloader 与 APP 的交叉编译。当前版本的实机烧录、休眠电流、蓝牙升级和传感器采集仍待上板验证。
 
-## 硬件与开源资料
+## 来源与许可
 
-- [硬件资料索引](docs/hardware.md) · [OV-Watch 手册](https://no-chicken.com/content/OV-Watch/intro.html) · [立创开源硬件](https://oshwhub.com/no_chicken/zhi-neng-shou-biao-OV-Watch_V2.2)
-- 硬件设计与基础固件来自 [No-Chicken / OV-Watch 2.4.5](https://github.com/No-Chicken/OV-Watch/tree/9b5806531214b50e4d039498f875b0f1b48808ed)。项目沿用 [GPL v3](LICENSE)，各组件的署名与许可见 [NOTICE](NOTICE.md)。
+硬件设计与基础固件来自 No-Chicken 的 OV-Watch。项目采用 [GPL v3](LICENSE)，各组件的作者与许可见 [NOTICE](NOTICE.md)。

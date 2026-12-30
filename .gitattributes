@@ -6,3 +6,6 @@
 *.ld text eol=lf
 firmware/**/Drivers/** linguist-vendored
 firmware/**/Middlewares/** linguist-vendored
+*.pdf binary
+*.epro binary
+*.zip binary

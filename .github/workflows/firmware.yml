@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check the hardware archive and PCB pin tables
+        run: python3 tools/hardware.py
       - name: Test the C parser on the host
         run: python3 tests/test_protocol.py
       - name: Install GNU Arm toolchain
