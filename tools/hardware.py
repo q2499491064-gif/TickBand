@@ -107,7 +107,14 @@ def table(filename, header, rows, write):
 
 
 def check_files():
-    for line in (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines():
+    required_files = {PROJECT.relative_to(ROOT).as_posix()}
+    for board in CONNECTORS:
+        required_files.add(f"drawings/TickBand-{board}-2026.pdf")
+        required_files.add(f"gerber/Gerber_{board}_2024-05-26.zip")
+    entries = (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines()
+    if {line.split("  ", 1)[1] for line in entries} != required_files or len(entries) != len(required_files):
+        raise ValueError("Hardware manifest must list each schematic, Gerber archive and EDA project once")
+    for line in entries:
         digest, path = line.split("  ", 1)
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Checksum mismatch for {path}")

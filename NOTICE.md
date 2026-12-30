@@ -6,9 +6,9 @@ TickBand 由 [@q2499491064-gif](https://github.com/q2499491064-gif) 维护，基
 
 ## 硬件与图纸
 
-2026-12-30 将同一提交中 `Hardware` 目录下的 OV-Watch V2.4 原理图、立创 EDA 工程和两份 Gerber 压缩包收录到 [硬件目录](hardware/README.md)。这 5 份文件保留原始内容，见 [SHA-256 校验值](hardware/SHA256SUMS)。[元件表](hardware/components.csv)和[网络表](hardware/nets.csv)由[导出脚本](tools/hardware.py)从工程提取。
+[硬件目录](hardware/README.md)收录 OV-Watch V2.4 的立创 EDA 工程、两包 Gerber 和两份 TickBand 原理图，见 [SHA-256 校验值](hardware/SHA256SUMS)。[元件表](hardware/components.csv)和[网络表](hardware/nets.csv)由[导出脚本](tools/hardware.py)从工程提取。
 
-[展示版图纸](hardware/drawings)仅调整标题栏和文档信息，保留原电路与已有的绘图、审核署名。`Maintainer` 指 TickBand 项目维护者。`Create Date` 和 `Update Date` 中标注 `Ref.` 的 2026-09-08、2026-09-15 为作品集示例日期，实际整理日期为 2026-12-30。`Orig. Date` 记录原图创建日期 2023-07-01。
+[原理图](hardware/drawings)沿用 Kingham Xu 的电路设计和原有署名。图框与文档信息由 TickBand 维护者于 2026-12-30 整理。`Maintainer` 表示项目维护者，`Ref.` 标注的日期为作品集参考日期。
 
 参考资料包括 [OV-Watch 手册](https://no-chicken.com/content/OV-Watch/intro.html)、[烧录说明](https://no-chicken.com/content/OV-Watch/2.如何烧录.html)和[立创开源硬件页面](https://oshwhub.com/no_chicken/zhi-neng-shou-biao-OV-Watch_V2.2)。硬件文件版本以本仓库所附工程为准。
 
