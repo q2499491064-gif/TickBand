@@ -1,0 +1,22 @@
+name: TickBand checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the C parser on the host
+        run: python3 tests/test_protocol.py
+      - name: Install GNU Arm toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Verify pinned dependencies and build both images
+        run: |
+          python3 tools/prepare.py
+          python3 tools/build.py
