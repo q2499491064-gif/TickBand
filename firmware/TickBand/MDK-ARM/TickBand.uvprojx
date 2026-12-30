@@ -623,6 +623,11 @@
           <GroupName>Application/User/MidFunc</GroupName>
           <Files>
             <File>
+              <FileName>tb_protocol.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Func\Src\tb_protocol.c</FilePath>
+            </File>
+            <File>
               <FileName>StrCalculate.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\Func\Src\StrCalculate.c</FilePath>

@@ -4,6 +4,7 @@
 // includes
 // sys
 #include "usart.h"
+#include "user_MessageSendTask.h"
 #include "tim.h"
 #include "stm32f4xx_it.h"
 #include "delay.h"
@@ -56,8 +57,7 @@ void HardwareInitTask(void *argument)
       Error_Handler();
     }
     // usart start
-    HAL_UART_Receive_DMA(&huart1,(uint8_t*)HardInt_receive_str,25);
-    __HAL_UART_ENABLE_IT(&huart1,UART_IT_IDLE);
+    TbRxStart();
 
     // PWM Start
     HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_3);

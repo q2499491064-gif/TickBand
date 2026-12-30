@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -149,7 +150,10 @@ uint8_t weekday_calculate(int y,int m,int d,int c)
 {
 	int w;
 	if (m == 1 || m == 2)
-	{y--, m += 12;}
+	{
+		if (y == 0) { y = 99; --c; } else { --y; }
+		m += 12;
+	}
 	w = y + y / 4 + c / 4  + 26*(m + 1)/10 + d - 1 - 2 * c;
 	while(w<0)
 		w+=7;

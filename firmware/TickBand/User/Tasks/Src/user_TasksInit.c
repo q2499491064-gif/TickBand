@@ -170,6 +170,7 @@ void User_Tasks_Init(void)
 	HomeUpdata_MessageQueue = osMessageQueueNew(1, 1, NULL);
 	DataSave_MessageQueue = osMessageQueueNew(2, 1, NULL);
   HardIntEventHandle = osEventFlagsNew(NULL);
+  TbRxCreate();
 
 	/* add threads, ... */
   HardwareInitTaskHandle  = osThreadNew(HardwareInitTask, NULL, &HardwareInitTask_attributes);

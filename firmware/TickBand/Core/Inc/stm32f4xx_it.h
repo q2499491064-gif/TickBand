@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -42,7 +43,7 @@
 
 /* Exported macro ------------------------------------------------------------*/
 /* USER CODE BEGIN EM */
-extern uint8_t HardInt_receive_str[25];
+
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/

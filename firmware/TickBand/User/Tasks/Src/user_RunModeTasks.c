@@ -11,6 +11,7 @@
 #include "main.h"
 #include "stm32f4xx_it.h"
 #include "usart.h"
+#include "user_MessageSendTask.h"
 #include "lcd_init.h"
 #include "power.h"
 #include "CST816.h"
@@ -82,7 +83,7 @@ void IdleEnterTask(void *argument)
 void StopEnterTask(void *argument)
 {
 	uint8_t Stopstr;
-	uint8_t HomeUpdataStr;
+	uint8_t HomeUpdataStr = 0;
 	uint8_t Wrist_Flag=0;
 	while(1)
 	{
@@ -96,7 +97,8 @@ void StopEnterTask(void *argument)
 			//sensors
 
 			//usart
-			HAL_UART_MspDeInit(&huart1);
+			TbRxStop();
+			HAL_UART_DeInit(&huart1);
 
 			//lcd
 			LCD_RES_Clr();
@@ -165,7 +167,8 @@ void StopEnterTask(void *argument)
 			}
 
 			//usart
-			HAL_UART_MspInit(&huart1);
+			MX_USART1_UART_Init();
+			TbRxStart();
 			//lcd
 			LCD_Init();
 			LCD_Set_Light(ui_LightSliderValue);

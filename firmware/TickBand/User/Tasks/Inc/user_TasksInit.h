@@ -1,3 +1,4 @@
+/* TickBand, 2026-12-30. Adapted from OV-Watch. */
 #ifndef __USER_TASKSINIT_H__
 #define __USER_TASKSINIT_H__
 
@@ -9,7 +10,7 @@ extern "C" {
 #include "cmsis_os.h"
 
 #define SCRRENEW_DEPTH	5
-#define HARDINT_EVENT_UART  (1U << 0)
+
 #define HARDINT_EVENT_CHARG (1U << 1)
 #define HARDINT_EVENT_MPU   (1U << 2)
 
